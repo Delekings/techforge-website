@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechForge — Tech Beyond Borders</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tf-blue: #0F62FE;
+    --tf-navy: #001141;
+    --tf-accent: #4589FF;
+    --tf-sky: #D0E2FF;
+    --tf-gray-bg: #F2F4F8;
+    --tf-steel: #697077;
+    --tf-carbon: #161616;
+    --tf-white: #FFFFFF;
+    --font-primary: 'IBM Plex Sans', 'Inter', 'Arial', 'Helvetica Neue', sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-primary);
+    background: var(--tf-white);
+    color: var(--tf-carbon);
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+
+  .circuit-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    background-image:
+      linear-gradient(90deg, currentColor 1px, transparent 1px),
+      linear-gradient(currentColor 1px, transparent 1px),
+      radial-gradient(circle 3px, currentColor 2px, transparent 2px);
+    background-size: 60px 60px, 60px 60px, 60px 60px;
+    background-position: 0 0, 0 0, 30px 30px;
+    pointer-events: none;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 0 80px;
+    height: 72px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--tf-white);
+    transition: box-shadow 0.3s;
+  }
+
+  nav.scrolled {
+    box-shadow: 0 1px 0 rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo-icon { width: 36px; height: 36px; }
+  .nav-logo-icon svg { width: 100%; height: 100%; }
+
+  .nav-logo-text {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--tf-carbon);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--tf-carbon);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--tf-blue); }
+
+  .nav-cta {
+    background: var(--tf-blue) !important;
+    color: var(--tf-white) !important;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-weight: 600 !important;
+    transition: background 0.3s, transform 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: #0050d1 !important;
+    transform: translateY(-1px);
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px;
+  }
+
+  .mobile-menu-btn span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--tf-carbon);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background: var(--tf-navy);
+    color: var(--tf-white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 140px 80px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero .circuit-pattern { color: var(--tf-white); }
+
+  .hero-glow {
+    position: absolute;
+    top: -20%;
+    right: -10%;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(15,98,254,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+  }
+
+  .hero-tagline {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 20px;
+    background: rgba(15,98,254,0.15);
+    border: 1px solid rgba(15,98,254,0.3);
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--tf-sky);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    animation: fadeInUp 0.7s ease both;
+  }
+
+  .hero h1 {
+    font-size: clamp(42px, 6vw, 64px);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    animation: fadeInUp 0.7s ease 0.1s both;
+  }
+
+  .hero h1 .blue { color: var(--tf-accent); }
+
+  .hero-description {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.7);
+    max-width: 540px;
+    margin-bottom: 40px;
+    animation: fadeInUp 0.7s ease 0.2s both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.7s ease 0.3s both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: var(--tf-blue);
+    color: var(--tf-white);
+    font-family: var(--font-primary);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: #0050d1;
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: transparent;
+    color: var(--tf-white);
+    font-family: var(--font-primary);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.25);
+    cursor: pointer;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .btn-outline:hover {
+    border-color: rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.05);
+  }
+
+  .hero-stats {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    gap: 56px;
+    margin-top: 72px;
+    padding-top: 36px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    animation: fadeInUp 0.7s ease 0.5s both;
+  }
+
+  .hero-stat-number {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--tf-white);
+  }
+
+  .hero-stat-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+  }
+
+  /* ===== SECTIONS ===== */
+  section { padding: 100px 80px; position: relative; }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--tf-blue);
+    margin-bottom: 16px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 20px;
+    height: 2px;
+    background: var(--tf-blue);
+  }
+
+  .section-title {
+    font-size: clamp(32px, 3.5vw, 48px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--tf-carbon);
+    margin-bottom: 16px;
+  }
+
+  .section-title .blue { color: var(--tf-blue); }
+
+  .section-subtitle {
+    font-size: 17px;
+    font-weight: 400;
+    color: var(--tf-steel);
+    line-height: 1.6;
+    max-width: 520px;
+  }
+
+  /* ===== SERVICES ===== */
+  .services { background: var(--tf-gray-bg); }
+  .services-header { margin-bottom: 56px; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .service-card {
+    background: var(--tf-white);
+    border-radius: 8px;
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,17,65,0.08);
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 0; height: 3px;
+    background: var(--tf-blue);
+    transition: width 0.5s cubic-bezier(0.25,0.8,0.25,1);
+  }
+
+  .service-card:hover::before { width: 100%; }
+
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    background: var(--tf-sky);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+
+  .service-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke: var(--tf-blue);
+    fill: none;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .service-number {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--tf-blue);
+    opacity: 0.5;
+    margin-bottom: 12px;
+  }
+
+  .service-card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--tf-carbon);
+    margin-bottom: 12px;
+  }
+
+  .service-card p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--tf-steel);
+  }
+
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .service-tag {
+    padding: 4px 12px;
+    background: var(--tf-gray-bg);
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--tf-steel);
+  }
+
+  /* ===== ABOUT ===== */
+  .about-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-features {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 40px;
+  }
+
+  .about-feature {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .about-feature-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: var(--tf-sky);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-feature-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: var(--tf-blue);
+    fill: none;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .about-feature h4 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--tf-carbon);
+    margin-bottom: 4px;
+  }
+
+  .about-feature p {
+    font-size: 14px;
+    color: var(--tf-steel);
+    line-height: 1.6;
+  }
+
+  .about-visual {
+    background: var(--tf-navy);
+    border-radius: 12px;
+    height: 480px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-visual .circuit-pattern { color: var(--tf-white); }
+
+  .about-visual-inner {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+  }
+
+  .about-logo-large svg { width: 80px; height: 80px; }
+
+  .about-values {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .about-value {
+    background: rgba(15,98,254,0.1);
+    border: 1px solid rgba(15,98,254,0.2);
+    border-radius: 6px;
+    padding: 12px 16px;
+    text-align: center;
+  }
+
+  .about-value-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--tf-sky);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .about-visual-tagline {
+    font-size: 14px;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--tf-accent);
+  }
+
+  /* ===== CONFERENCE ===== */
+  .conference-section {
+    background: var(--tf-navy);
+    color: var(--tf-white);
+    text-align: center;
+  }
+
+  .conference-section .section-label { color: var(--tf-accent); }
+  .conference-section .section-label::before { background: var(--tf-accent); }
+  .conference-section .section-title { color: var(--tf-white); }
+  .conference-section .section-subtitle { color: rgba(255,255,255,0.6); margin: 0 auto; }
+
+  .conference-banner {
+    margin-top: 48px;
+    background: rgba(15,98,254,0.08);
+    border: 1px solid rgba(15,98,254,0.2);
+    border-radius: 12px;
+    padding: 64px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .conference-banner .circuit-pattern { color: var(--tf-blue); opacity: 0.05; }
+
+  .conference-date {
+    display: inline-block;
+    padding: 8px 20px;
+    background: var(--tf-blue);
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--tf-white);
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .conference-banner h3 {
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 700;
+    color: var(--tf-white);
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .conference-banner p {
+    font-size: 17px;
+    color: rgba(255,255,255,0.6);
+    max-width: 520px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+    position: relative;
+    z-index: 2;
+  }
+
+  .conference-banner .btn-primary { position: relative; z-index: 2; }
+
+  .conference-metrics {
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    margin-top: 48px;
+    position: relative;
+    z-index: 2;
+    flex-wrap: wrap;
+  }
+
+  .conference-metric-val {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--tf-white);
+  }
+
+  .conference-metric-lbl {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+  }
+
+  /* ===== PAST CONFERENCE ===== */
+  .past-conference {
+    margin-top: 72px;
+    text-align: left;
+  }
+
+  .past-conf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .past-conf-header h3 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--tf-white);
+  }
+
+  .past-conf-header h3 span {
+    color: var(--tf-accent);
+  }
+
+  .past-conf-header p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    max-width: 380px;
+    line-height: 1.6;
+  }
+
+  .past-conf-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 240px 240px;
+    gap: 16px;
+  }
+
+  .past-conf-gallery .gallery-item {
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    background: var(--tf-steel);
+    cursor: pointer;
+  }
+
+  .past-conf-gallery .gallery-item:nth-child(1) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .past-conf-gallery .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .past-conf-gallery .gallery-item:hover img {
+    transform: scale(1.05);
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,17,65,0.7) 0%, transparent 50%);
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .past-conf-gallery .gallery-item:hover .gallery-overlay {
+    opacity: 1;
+  }
+
+  .gallery-overlay span {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--tf-white);
+  }
+
+  /* Placeholder for images before real ones are added */
+  .gallery-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(15,98,254,0.12), rgba(69,137,255,0.06));
+    border: 1px dashed rgba(69,137,255,0.25);
+  }
+
+  .gallery-placeholder svg {
+    width: 32px;
+    height: 32px;
+    stroke: rgba(69,137,255,0.4);
+    fill: none;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .gallery-placeholder span {
+    font-size: 12px;
+    color: rgba(69,137,255,0.5);
+    font-weight: 500;
+  }
+
+  .past-conf-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    flex-wrap: wrap;
+  }
+
+  .past-conf-stat-val {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--tf-white);
+  }
+
+  .past-conf-stat-lbl {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.45);
+    margin-top: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .conf-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255,255,255,0.08);
+    margin: 64px 0;
+  }
+
+  @media (max-width: 1024px) {
+    .past-conf-gallery {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: 200px 200px 200px;
+    }
+    .past-conf-gallery .gallery-item:nth-child(1) {
+      grid-column: span 2;
+      grid-row: span 1;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .past-conf-gallery {
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(5, 180px);
+    }
+    .past-conf-gallery .gallery-item:nth-child(1) {
+      grid-column: span 1;
+      grid-row: span 1;
+    }
+    .past-conf-header { flex-direction: column; align-items: flex-start; }
+  }
+
+  /* ===== COMMUNITY ===== */
+  .community-section { background: var(--tf-gray-bg); text-align: center; }
+
+  .community-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+
+  .community-card {
+    background: var(--tf-white);
+    border: 1px solid rgba(0,0,0,0.06);
+    border-radius: 8px;
+    padding: 36px 28px;
+    text-align: left;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .community-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0,17,65,0.08);
+  }
+
+  .community-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    background: var(--tf-sky);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  .community-card-icon svg {
+    width: 22px;
+    height: 22px;
+    stroke: var(--tf-blue);
+    fill: none;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .community-card h4 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--tf-carbon);
+    margin-bottom: 10px;
+  }
+
+  .community-card p {
+    font-size: 14.5px;
+    color: var(--tf-steel);
+    line-height: 1.6;
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials-section { text-align: center; }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+    text-align: left;
+  }
+
+  .testimonial-card {
+    background: var(--tf-gray-bg);
+    border-radius: 8px;
+    padding: 36px;
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+
+  .testimonial-quote {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--tf-carbon);
+    margin-bottom: 24px;
+    padding-left: 20px;
+    border-left: 3px solid var(--tf-blue);
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .testimonial-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--tf-navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--tf-white);
+  }
+
+  .testimonial-name {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--tf-carbon);
+  }
+
+  .testimonial-role {
+    font-size: 13px;
+    color: var(--tf-steel);
+    margin-top: 2px;
+  }
+
+  /* ===== CTA ===== */
+  .cta-section {
+    background: var(--tf-blue);
+    color: var(--tf-white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section .circuit-pattern { color: var(--tf-white); opacity: 0.06; }
+  .cta-section .section-title { color: var(--tf-white); max-width: 600px; margin: 0 auto 16px; }
+
+  .cta-description {
+    font-size: 17px;
+    color: rgba(255,255,255,0.75);
+    max-width: 460px;
+    margin: 0 auto 36px;
+    line-height: 1.6;
+    position: relative;
+    z-index: 2;
+  }
+
+  .cta-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 2;
+  }
+
+  .btn-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: var(--tf-white);
+    color: var(--tf-blue);
+    font-family: var(--font-primary);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.3s;
+  }
+
+  .btn-white:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+  }
+
+  .btn-outline-white {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: transparent;
+    color: var(--tf-white);
+    font-family: var(--font-primary);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 4px;
+    border: 1px solid rgba(255,255,255,0.35);
+    cursor: pointer;
+    transition: border-color 0.3s, background 0.3s;
+  }
+
+  .btn-outline-white:hover {
+    border-color: rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--tf-navy);
+    color: var(--tf-white);
+    padding: 64px 80px 32px;
+    position: relative;
+  }
+
+  footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 80px; right: 80px;
+    height: 2px;
+    background: var(--tf-blue);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+    margin-top: 16px;
+    max-width: 280px;
+  }
+
+  .footer-tagline {
+    font-weight: 300;
+    font-style: italic;
+    font-size: 13px;
+    color: var(--tf-accent);
+    margin-top: 12px;
+  }
+
+  .footer-col h5 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--tf-white);
+    margin-bottom: 20px;
+  }
+
+  .footer-col a {
+    display: block;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 14px;
+    padding: 5px 0;
+    transition: color 0.3s;
+  }
+
+  .footer-col a:hover { color: var(--tf-white); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-bottom p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .footer-bottom-links {
+    display: flex;
+    gap: 24px;
+  }
+
+  .footer-bottom-links a {
+    font-size: 12px;
+    color: rgba(255,255,255,0.35);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .footer-bottom-links a:hover { color: rgba(255,255,255,0.7); }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    nav { padding: 0 40px; }
+    section, .hero { padding-left: 40px; padding-right: 40px; }
+    footer { padding-left: 40px; padding-right: 40px; }
+    footer::before { left: 40px; right: 40px; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .about-wrapper { grid-template-columns: 1fr; gap: 48px; }
+    .about-visual { height: 380px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .nav-links.show {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 72px; left: 0; right: 0;
+      background: var(--tf-white);
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      gap: 16px;
+    }
+    .mobile-menu-btn { display: flex; }
+    section, .hero { padding-left: 24px; padding-right: 24px; }
+    .hero { padding-top: 120px; min-height: auto; padding-bottom: 60px; }
+    .hero-stats { flex-wrap: wrap; gap: 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .community-grid { grid-template-columns: 1fr; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    footer { padding-left: 24px; padding-right: 24px; }
+    footer::before { left: 24px; right: 24px; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="15" width="22" height="90" rx="11" fill="#6B21E8"/>
+        <rect x="20" y="15" width="75" height="22" rx="11" fill="#6B21E8"/>
+        <rect x="20" y="48" width="55" height="20" rx="10" fill="#6B21E8"/>
+        <circle cx="88" cy="58" r="12" fill="#0F62FE"/>
+      </svg>
+    </div>
+    <span class="nav-logo-text">TechForge</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#conference">Conference</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+  <button class="mobile-menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('show')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="circuit-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-tagline">Tech Beyond Borders</div>
+    <h1>Building Africa's most <span class="blue">impactful</span> technology ecosystem</h1>
+    <p class="hero-description">TechForge connects Nigerian and African innovators with global opportunities — delivering consulting, engineering, cybersecurity, AI evaluation, training, and technical content.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        Start a Project
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+      </a>
+      <a href="#services" class="btn-outline">Explore Services</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="hero-stat-number">6</div>
+      <div class="hero-stat-label">Service Lines</div>
+    </div>
+    <div>
+      <div class="hero-stat-number">50+</div>
+      <div class="hero-stat-label">Projects Delivered</div>
+    </div>
+    <div>
+      <div class="hero-stat-number">1k+</div>
+      <div class="hero-stat-label">Community Members</div>
+    </div>
+    <div>
+      <div class="hero-stat-number">2025</div>
+      <div class="hero-stat-label">First Conference</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Six disciplines. <span class="blue">One forge.</span></h2>
+    <p class="section-subtitle">Each service line stands alone — and works together when your challenge demands it.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </div>
+      <div class="service-number">01</div>
+      <h3>IT Consulting</h3>
+      <p>Strategic technology guidance for digital transformation, cloud migration, architecture design, and IT roadmap planning.</p>
+      <div class="service-tags">
+        <span class="service-tag">Digital Strategy</span>
+        <span class="service-tag">Cloud Migration</span>
+        <span class="service-tag">Architecture</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
+      </div>
+      <div class="service-number">02</div>
+      <h3>Software Engineering</h3>
+      <p>Custom development, dedicated engineering teams, API design, and full-stack product builds from prototype to production.</p>
+      <div class="service-tags">
+        <span class="service-tag">Full-Stack Dev</span>
+        <span class="service-tag">API Design</span>
+        <span class="service-tag">DevOps</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+      </div>
+      <div class="service-number">03</div>
+      <h3>Cybersecurity</h3>
+      <p>Penetration testing, vulnerability assessment, security audits, incident response, and ongoing security operations.</p>
+      <div class="service-tags">
+        <span class="service-tag">Pen Testing</span>
+        <span class="service-tag">SOC</span>
+        <span class="service-tag">Incident Response</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="service-number">04</div>
+      <h3>AI Model Evaluation</h3>
+      <p>Independent assessment of AI systems for accuracy, bias, safety, and robustness. Red teaming and compliance certification.</p>
+      <div class="service-tags">
+        <span class="service-tag">Red Teaming</span>
+        <span class="service-tag">Bias Audit</span>
+        <span class="service-tag">Safety Testing</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      </div>
+      <div class="service-number">05</div>
+      <h3>Training & Certification</h3>
+      <p>Corporate technology training, bootcamps, certification programs, and upskilling workshops tailored to your team.</p>
+      <div class="service-tags">
+        <span class="service-tag">Workshops</span>
+        <span class="service-tag">Bootcamps</span>
+        <span class="service-tag">Certifications</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <div class="service-number">06</div>
+      <h3>Technical Content</h3>
+      <p>API documentation, developer guides, technical blog posts, and content strategy that translates complexity into clarity.</p>
+      <div class="service-tags">
+        <span class="service-tag">API Docs</span>
+        <span class="service-tag">Dev Guides</span>
+        <span class="service-tag">Tech Writing</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-wrapper">
+    <div class="reveal">
+      <div class="section-label">Why TechForge</div>
+      <h2 class="section-title">Where ideas meet capital, talent meets <span class="blue">opportunity</span></h2>
+      <p class="section-subtitle">We are at the intersection of innovation, entrepreneurship, and community — connecting Africa's technology story to the world stage.</p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="about-feature-icon">
+            <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div>
+            <h4>Integrated Service Model</h4>
+            <p>Six disciplines working together means fewer vendors, less friction, and faster outcomes for your organization.</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div>
+            <h4>Community-Driven Insight</h4>
+            <p>Our thriving tech community keeps us connected to real-world challenges, emerging tools, and the talent pipeline.</p>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="about-feature-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <h4>Battle-Tested Delivery</h4>
+            <p>Standardized playbooks and quality frameworks ensure consistent, reliable results across every engagement.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual reveal">
+      <div class="circuit-pattern" style="color:white;"></div>
+      <div class="about-visual-inner">
+        <div class="about-logo-large">
+          <svg viewBox="0 0 120 120" fill="none">
+            <rect x="20" y="15" width="22" height="90" rx="11" fill="white" opacity="0.9"/>
+            <rect x="20" y="15" width="75" height="22" rx="11" fill="white" opacity="0.9"/>
+            <rect x="20" y="48" width="55" height="20" rx="10" fill="white" opacity="0.9"/>
+            <circle cx="88" cy="58" r="12" fill="#0F62FE"/>
+          </svg>
+        </div>
+        <div class="about-values">
+          <div class="about-value"><div class="about-value-label">Innovation</div></div>
+          <div class="about-value"><div class="about-value-label">Inclusion</div></div>
+          <div class="about-value"><div class="about-value-label">Integrity</div></div>
+          <div class="about-value"><div class="about-value-label">Impact</div></div>
+        </div>
+        <div class="about-visual-tagline">Tech Beyond Borders</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFERENCE -->
+<section class="conference-section" id="conference">
+  <div class="circuit-pattern" style="color:white;"></div>
+  <div style="position:relative;z-index:2;">
+    <div class="section-label" style="justify-content:center;">Conference</div>
+    <h2 class="section-title reveal">The TechForge <span style="color:var(--tf-accent)">Conference</span></h2>
+    <p class="section-subtitle reveal">Our flagship event celebrates Nigeria's booming tech ecosystem while connecting it to the global stage.</p>
+
+    <!-- PAST CONFERENCE: 2025 -->
+    <div class="past-conference reveal">
+      <div class="past-conf-header">
+        <div>
+          <h3>TechForge Conference <span>2025</span></h3>
+        </div>
+        <p>Our inaugural conference brought together the brightest minds in African tech for two days of talks, workshops, and connections.</p>
+      </div>
+
+      <div class="past-conf-gallery">
+        <!-- ITEM 1: Hero image (spans 2 cols + 2 rows) -->
+        <div class="gallery-item">
+          <div class="gallery-placeholder">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <span>Keynote Stage</span>
+          </div>
+          <div class="gallery-overlay"><span>Opening Keynote — TechForge 2025</span></div>
+          <!-- Replace placeholder with: <img src="images/conf-2025-keynote.jpg" alt="TechForge 2025 Keynote"> -->
+        </div>
+
+        <!-- ITEM 2 -->
+        <div class="gallery-item">
+          <div class="gallery-placeholder">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Networking</span>
+          </div>
+          <div class="gallery-overlay"><span>Networking Session</span></div>
+          <!-- Replace with: <img src="images/conf-2025-networking.jpg" alt="Networking at TechForge 2025"> -->
+        </div>
+
+        <!-- ITEM 3 -->
+        <div class="gallery-item">
+          <div class="gallery-placeholder">
+            <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            <span>Workshop</span>
+          </div>
+          <div class="gallery-overlay"><span>Hands-on Workshop</span></div>
+          <!-- Replace with: <img src="images/conf-2025-workshop.jpg" alt="Workshop at TechForge 2025"> -->
+        </div>
+
+        <!-- ITEM 4 -->
+        <div class="gallery-item">
+          <div class="gallery-placeholder">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span>Panel Discussion</span>
+          </div>
+          <div class="gallery-overlay"><span>Panel: The Future of African Tech</span></div>
+          <!-- Replace with: <img src="images/conf-2025-panel.jpg" alt="Panel Discussion at TechForge 2025"> -->
+        </div>
+
+        <!-- ITEM 5 -->
+        <div class="gallery-item">
+          <div class="gallery-placeholder">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+            <span>Community</span>
+          </div>
+          <div class="gallery-overlay"><span>Community Gathering</span></div>
+          <!-- Replace with: <img src="images/conf-2025-community.jpg" alt="Community at TechForge 2025"> -->
+        </div>
+      </div>
+
+      <div class="past-conf-stats">
+        <div><div class="past-conf-stat-val">500+</div><div class="past-conf-stat-lbl">Attendees</div></div>
+        <div><div class="past-conf-stat-val">20+</div><div class="past-conf-stat-lbl">Speakers</div></div>
+        <div><div class="past-conf-stat-val">10+</div><div class="past-conf-stat-lbl">Workshops</div></div>
+        <div><div class="past-conf-stat-val">2</div><div class="past-conf-stat-lbl">Days</div></div>
+        <div><div class="past-conf-stat-val">Lagos</div><div class="past-conf-stat-lbl">Location</div></div>
+      </div>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="conf-divider"></div>
+
+    <!-- UPCOMING: 2026 -->
+    <div class="conference-banner reveal">
+      <div class="circuit-pattern"></div>
+      <div class="conference-date">Coming 2026 — Lagos, Nigeria</div>
+      <h3>TechForge Conference 2026</h3>
+      <p>Bigger stage. Bolder ideas. Join us as we return for our second year with even more speakers, workshops, and opportunities to connect.</p>
+      <a href="#contact" class="btn-primary">Register Interest</a>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="community-section" id="community">
+  <div class="section-label" style="justify-content:center;">Community</div>
+  <h2 class="section-title reveal">Every builder has a place in <span class="blue">TechForge</span></h2>
+  <p class="section-subtitle reveal" style="margin:0 auto;">Join a growing network of developers, founders, investors, and dreamers shaping Africa's technology future.</p>
+  <div class="community-grid">
+    <div class="community-card reveal">
+      <div class="community-card-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <h4>Discussion Forums</h4>
+      <p>Active channels for technical discussions, career advice, project showcases, and industry debates with peers who understand the work.</p>
+    </div>
+    <div class="community-card reveal">
+      <div class="community-card-icon">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </div>
+      <h4>Events & Meetups</h4>
+      <p>Regular virtual and in-person events featuring tech talks, workshops, AMAs with industry leaders, and collaborative problem-solving.</p>
+    </div>
+    <div class="community-card reveal">
+      <div class="community-card-icon">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+      </div>
+      <h4>Career Growth</h4>
+      <p>Job board, mentorship matching, resume reviews, and direct access to hiring managers at top technology companies in our network.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-label" style="justify-content:center;">Testimonials</div>
+  <h2 class="section-title reveal">Trusted by teams building <span class="blue">the future</span></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <p class="testimonial-quote">TechForge transformed our entire engineering workflow. Their consulting identified gaps we didn't know existed, and their team delivered solutions ahead of schedule.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">AO</div>
+        <div>
+          <div class="testimonial-name">Adaeze Okonkwo</div>
+          <div class="testimonial-role">CTO, FinStack</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <p class="testimonial-quote">The cybersecurity assessment alone saved us from a critical vulnerability. Having one partner for security, engineering, and documentation makes everything faster.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">KM</div>
+        <div>
+          <div class="testimonial-name">Kwame Mensah</div>
+          <div class="testimonial-role">VP Engineering, CloudBridge</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="circuit-pattern"></div>
+  <div style="position:relative;z-index:2;">
+    <h2 class="section-title reveal">Ready to forge something remarkable?</h2>
+    <p class="cta-description reveal">Tell us about your challenge. We'll show you how TechForge can help you build, protect, and scale.</p>
+    <div class="cta-actions reveal">
+      <a href="/cdn-cgi/l/email-protection#f697929b9f98b6829e938293959e9099849193d8929380" class="btn-white">
+        Contact Us
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
+      </a>
+      <a href="#community" class="btn-outline-white">Join Community</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">
+          <svg viewBox="0 0 120 120" fill="none">
+            <rect x="20" y="15" width="22" height="90" rx="11" fill="white" opacity="0.9"/>
+            <rect x="20" y="15" width="75" height="22" rx="11" fill="white" opacity="0.9"/>
+            <rect x="20" y="48" width="55" height="20" rx="10" fill="white" opacity="0.9"/>
+            <circle cx="88" cy="58" r="12" fill="#0F62FE"/>
+          </svg>
+        </div>
+        <span class="nav-logo-text" style="color:white;">TechForge</span>
+      </a>
+      <p class="footer-brand-desc">Full-stack technology services and conference platform connecting Africa's innovators to the world.</p>
+      <p class="footer-tagline">Tech Beyond Borders</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <a href="#services">IT Consulting</a>
+      <a href="#services">Software Engineering</a>
+      <a href="#services">Cybersecurity</a>
+      <a href="#services">AI Model Evaluation</a>
+      <a href="#services">Training & Certification</a>
+      <a href="#services">Technical Content</a>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <a href="#about">About Us</a>
+      <a href="#conference">Conference</a>
+      <a href="#community">Community</a>
+      <a href="#">Careers</a>
+      <a href="#">Blog</a>
+    </div>
+    <div class="footer-col">
+      <h5>Connect</h5>
+      <a href="/cdn-cgi/l/email-protection#afcecbc2c6c1efdbc7cadbcaccc7c9c0ddc8ca81cbcad9"><span class="__cf_email__" data-cfemail="c3a2a7aeaaad83b7aba6b7a6a0aba5acb1a4a6eda7a6b5">[email&#160;protected]</span></a>
+      <a href="#">Twitter / X</a>
+      <a href="#">LinkedIn</a>
+      <a href="#">GitHub</a>
+      <a href="#">WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 TechForge | RC: 8371716 | 27 Carter St, Ebute Metta, Lagos, Nigeria</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms</a>
+      <a href="#">Brand Guidelines</a>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    ent
